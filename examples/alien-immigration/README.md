@@ -2,6 +2,8 @@
 
 **[Play in English](https://xudaniel.github.io/zen-Gorules/) · [中文版](https://xudaniel.github.io/zen-Gorules/?lang=zh)**
 
+<a href="https://xudaniel.github.io/zen-Gorules/"><img src="docs/preview.png" width="760" alt="Earth Entry: the alien immigration desk, with the arrivals queue"></a>
+
 New planet. Same paperwork. Inspect four fictional travelers, change their manifests, and see whether Earth admits them. A poet's pocket black hole, an ambassador's telepathy, and a botanist's unsealed spores make rule precedence visible.
 
 Demo concept, interface, original vector illustrations, and decision model by Daniel Xu. Powered by the upstream [GoRules ZEN](https://github.com/gorules/zen) engine, MIT licensed. This fork's demo uses the published **2.0.2 WebAssembly package**, not a separately modified engine build.

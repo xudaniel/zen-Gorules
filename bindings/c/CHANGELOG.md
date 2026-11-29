@@ -1,5 +1,28 @@
 # Changelog
 
+## [2.1.8](https://github.com/gorules/zen/compare/go-v2.1.7...go-v2.1.8) (2026-11-19)
+
+## [2.1.7](https://github.com/gorules/zen/compare/go-v2.1.6...go-v2.1.7) (2026-11-09)
+
+## [2.1.6](https://github.com/gorules/zen/compare/go-v2.1.5...go-v2.1.6) (2026-10-21)
+
+## [2.1.5](https://github.com/gorules/zen/compare/go-v2.1.4...go-v2.1.5) (2026-10-20)
+
+## [2.1.4](https://github.com/gorules/zen/compare/go-v2.1.3...go-v2.1.4) (2026-10-13)
+
+## [2.1.3](https://github.com/gorules/zen/compare/go-v2.1.2...go-v2.1.3) (2026-10-09)
+
+## [2.1.2](https://github.com/gorules/zen/compare/go-v2.1.1...go-v2.1.2) (2026-10-02)
+
+## [2.1.1](https://github.com/gorules/zen/compare/go-v2.1.0...go-v2.1.1) (2026-09-29)
+
+## [2.1.0](https://github.com/gorules/zen/compare/go-v2.0.1...go-v2.1.0) (2026-09-29)
+
+
+### Miscellaneous
+
+* **go:** align with zen-engine 2.1.0
+
 ## [2.0.1](https://github.com/gorules/zen/compare/go-v2.0.0...go-v2.0.1) (2026-08-22)
 
 ## [2.0.0](https://github.com/gorules/zen/compare/go-v1.0.0-beta.13...go-v2.0.0) (2026-08-20)
