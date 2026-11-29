@@ -8,11 +8,13 @@ use crate::workspace::db::{Db, DictionaryUnitEntry};
 use crate::workspace::graph::analysis::{
     GraphAnalysis, GraphAnalyzer, GraphSignature, SignatureResolution,
 };
-use zen_types::decision::DecisionNodeKind;
+use crate::workspace::reads::ReadView;
 
+use crate::analysis::table::VerifyTable;
+use crate::model::DecisionNodeKind;
 use crate::policy::queries::scope::VariableTypeScope;
 use crate::workspace::types::{
-    Cursor, CursorTarget, InputProperty, OutputProperty, PropertyKind, ScopeRequest,
+    Diagnostic, DiagnosticLocation, InputProperty, OutputProperty, PropertyKind, ScopeRequest,
 };
 
 impl Db {
@@ -27,13 +29,58 @@ impl Db {
         self.graph_dep_frame_push(path);
         let analysis = Arc::new(GraphAnalyzer::new(self, path.clone(), content).analyze());
         self.graph_stack.borrow_mut().pop();
-        let (docs, functions) = self.graph_dep_frame_pop();
-        self.graph_dep_record_many(docs.iter().cloned());
+        let (frame, functions) = self.graph_dep_frame_pop();
         for (&key, &state) in &functions {
             self.graph_fn_record(key, state);
         }
-        self.store_graph_analysis(path, docs, functions, analysis.clone());
+        self.store_graph_analysis(path, frame, functions, analysis.clone());
         Some(analysis)
+    }
+
+    pub(crate) fn graph_table_diagnostics(&self, path: &Arc<str>) -> Vec<Diagnostic> {
+        let Some(analysis) = self.graph_analysis(path) else {
+            return Vec::new();
+        };
+        let snap = self.snapshot();
+        let content = snap.graphs.get(path).and_then(|doc| doc.as_graph());
+        let (Some(content), false) = (content, analysis.table_checks.is_empty()) else {
+            return analysis.diagnostics.clone();
+        };
+        let intellisense = self.graph_intellisense();
+        let mut out = Vec::with_capacity(analysis.diagnostics.len());
+        let mut cursor = 0;
+        for check in &analysis.table_checks {
+            out.extend(analysis.diagnostics[cursor..check.at].iter().cloned());
+            cursor = check.at;
+            let rules = content.nodes.iter().find_map(|node| match &node.kind {
+                DecisionNodeKind::DecisionTableNode { content } if node.id == check.node => {
+                    Some(&content.rules)
+                }
+                _ => None,
+            });
+            let Some(rules) = rules else {
+                continue;
+            };
+            let table = VerifyTable {
+                mode: check.mode,
+                inputs: check.inputs.clone(),
+                outputs: check.outputs.clone(),
+                rules,
+                fallible: check.fallible.clone(),
+            };
+            out.extend(table.diagnostics(
+                &mut intellisense.borrow_mut(),
+                |row| GraphAnalyzer::row_key(&rules[row], row),
+                |expression_id| match expression_id {
+                    Some(id) => {
+                        DiagnosticLocation::expression(path.clone(), check.node.clone(), id, None)
+                    }
+                    None => DiagnosticLocation::block(path.clone(), check.node.clone()),
+                },
+            ));
+        }
+        out.extend(analysis.diagnostics[cursor..].iter().cloned());
+        out
     }
 
     pub(crate) fn is_graph(&self, path: &str) -> bool {
@@ -59,7 +106,6 @@ impl Db {
             if !visited.insert(path.clone()) {
                 continue;
             }
-            self.graph_dep_record(&path);
             let Some(parsed) = snap.all_parsed.get(&path) else {
                 continue;
             };
@@ -83,6 +129,10 @@ impl Db {
         imports: &[Arc<str>],
     ) -> HashMap<Arc<str>, VariableType> {
         let mut out = HashMap::new();
+        let view = ReadView::Dictionaries(self.dictionary_view(imports));
+        for import in imports {
+            self.graph_dep_record_view(import, view.clone());
+        }
         for entry in self.graph_dictionary_blocks(imports) {
             out.insert(entry.ir.name.clone(), entry.ir.enum_type());
         }
@@ -91,21 +141,24 @@ impl Db {
 
     pub(crate) fn decision_signature(&self, key: &str) -> SignatureResolution {
         let key_arc: Arc<str> = Arc::from(key);
-        self.graph_dep_record(&key_arc);
+        let resolution = self.resolve_signature(&key_arc);
+        self.graph_dep_record_view(&key_arc, ReadView::Signature(resolution.detached()));
+        resolution
+    }
+
+    fn resolve_signature(&self, key_arc: &Arc<str>) -> SignatureResolution {
+        let key: &str = key_arc;
         let snap = self.snapshot();
-        if snap.graphs.contains_key(&key_arc) {
+        if snap.graphs.contains_key(key_arc) {
             if self.graph_stack.borrow().iter().any(|p| p.as_ref() == key) {
                 return SignatureResolution::Recursive;
             }
-            return match self.graph_analysis(&key_arc) {
+            return match self.graph_analysis(key_arc) {
                 Some(analysis) => SignatureResolution::Found(analysis.signature.clone()),
                 None => SignatureResolution::Missing,
             };
         }
-        if snap.all_parsed.contains_key(&key_arc) {
-            if let Some(&component) = snap.policy_to_component.get(&key_arc) {
-                self.graph_dep_record_many(snap.components[component].iter().cloned());
-            }
+        if snap.all_parsed.contains_key(key_arc) {
             let req = ScopeRequest::for_policy(key);
             let input = VariableType::empty_object();
             let output = VariableType::empty_object();
@@ -186,21 +239,6 @@ impl Db {
             .collect();
         properties.sort_by(|a, b| a.path.cmp(&b.path));
         properties
-    }
-
-    pub(crate) fn graph_cell_expected(&self, cursor: &Cursor) -> Option<VariableType> {
-        let snap = self.snapshot();
-        let doc = snap.graphs.get(&cursor.policy_path)?.clone();
-        let content = doc.as_graph()?;
-        let node = content.nodes.iter().find(|n| n.id == cursor.block_id)?;
-        let DecisionNodeKind::DecisionTableNode { content } = &node.kind else {
-            return None;
-        };
-        let CursorTarget::DecisionTableCell { col, .. } = &cursor.target else {
-            return None;
-        };
-        let dictionaries = self.graph_dictionary_types(&doc.as_graph()?.imports);
-        GraphAnalyzer::output_expected(content, col, &dictionaries)
     }
 
     pub(crate) fn graph_unchecked_nodes(&self, path: &str) -> Vec<Arc<str>> {

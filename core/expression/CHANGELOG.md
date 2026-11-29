@@ -1,5 +1,141 @@
 # Changelog
 
+## [2.1.8](https://github.com/gorules/zen/compare/zen-expression-v2.1.7...zen-expression-v2.1.8) (2026-11-19)
+
+
+### Bug Fixes
+
+* table analysis memory ([#570](https://github.com/gorules/zen/issues/570)) ([1944ebe](https://github.com/gorules/zen/commit/1944ebe01feb2b11b5197c7b16f4ae1e9d26ccf3))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * zen-macros bumped from 2.1.7 to 2.1.8
+    * zen-types bumped from 2.1.7 to 2.1.8
+
+## [2.1.7](https://github.com/gorules/zen/compare/zen-expression-v2.1.6...zen-expression-v2.1.7) (2026-11-09)
+
+
+### Miscellaneous
+
+* **zen-expression:** Synchronize core versions
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * zen-macros bumped from 2.1.6 to 2.1.7
+    * zen-types bumped from 2.1.6 to 2.1.7
+
+## [2.1.6](https://github.com/gorules/zen/compare/zen-expression-v2.1.5...zen-expression-v2.1.6) (2026-10-21)
+
+
+### Miscellaneous
+
+* **zen-expression:** Synchronize core versions
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * zen-macros bumped from 2.1.5 to 2.1.6
+    * zen-types bumped from 2.1.5 to 2.1.6
+
+## [2.1.5](https://github.com/gorules/zen/compare/zen-expression-v2.1.4...zen-expression-v2.1.5) (2026-10-20)
+
+
+### Bug Fixes
+
+* **engine:** bound table gap analysis memory, analyse expression columns ([#549](https://github.com/gorules/zen/issues/549)) ([b764040](https://github.com/gorules/zen/commit/b764040ecfc50b2b1e0bc96c087a6f8532c67e56))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * zen-macros bumped from 2.1.4 to 2.1.5
+    * zen-types bumped from 2.1.4 to 2.1.5
+
+## [2.1.4](https://github.com/gorules/zen/compare/zen-expression-v2.1.3...zen-expression-v2.1.4) (2026-10-13)
+
+
+### Miscellaneous
+
+* **zen-expression:** Synchronize core versions
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * zen-macros bumped from 2.1.3 to 2.1.4
+    * zen-types bumped from 2.1.3 to 2.1.4
+
+## [2.1.3](https://github.com/gorules/zen/compare/zen-expression-v2.1.2...zen-expression-v2.1.3) (2026-10-09)
+
+
+### Miscellaneous
+
+* **zen-expression:** Synchronize core versions
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * zen-macros bumped from 2.1.2 to 2.1.3
+    * zen-types bumped from 2.1.2 to 2.1.3
+
+## [2.1.2](https://github.com/gorules/zen/compare/zen-expression-v2.1.1...zen-expression-v2.1.2) (2026-10-02)
+
+
+### Bug Fixes
+
+* decision table verification and diagnostic ([#537](https://github.com/gorules/zen/issues/537)) ([20d88e3](https://github.com/gorules/zen/commit/20d88e398d872adb8ab450a3ee802910f8a02cf3))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * zen-macros bumped from 2.1.1 to 2.1.2
+    * zen-types bumped from 2.1.1 to 2.1.2
+
+## [2.1.1](https://github.com/gorules/zen/compare/zen-expression-v2.1.0...zen-expression-v2.1.1) (2026-09-29)
+
+
+### Miscellaneous
+
+* **zen-expression:** Synchronize core versions
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * zen-macros bumped from 2.1.0 to 2.1.1
+    * zen-types bumped from 2.1.0 to 2.1.1
+
+## [2.1.0](https://github.com/gorules/zen/compare/zen-expression-v2.0.1...zen-expression-v2.1.0) (2026-09-29)
+
+
+### Features
+
+* date input ([#529](https://github.com/gorules/zen/issues/529)) ([39916c9](https://github.com/gorules/zen/commit/39916c9d18bce435fb40660e2bdf5ff768b6028e))
+* implement slots instead of natural language ([#527](https://github.com/gorules/zen/issues/527)) ([ffdfd80](https://github.com/gorules/zen/commit/ffdfd807d1ad6e6be42854fbaaf429c2871fe90a))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * zen-macros bumped from 2.0.1 to 2.1.0
+    * zen-types bumped from 2.0.1 to 2.1.0
+
 ## [2.0.1](https://github.com/gorules/zen/compare/zen-expression-v2.0.0...zen-expression-v2.0.1) (2026-08-22)
 
 

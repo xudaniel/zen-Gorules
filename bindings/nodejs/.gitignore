@@ -1,6 +1,9 @@
 *.node
 *.internal.js
 *.tgz
-temp.d.ts
+index.d.ts
+/index.js
 *.wasm
 npm/
+zen-engine.wasip1*
+zen-engine.wasm32-wasip1.*
