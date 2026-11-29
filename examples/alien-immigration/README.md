@@ -1,5 +1,7 @@
 # Earth Entry · Alien Immigration Desk
 
+> **Personal project — not affiliated with IBM or any IBM competitor.** This demo is Daniel Xu's personal research, created in his individual capacity. It is not affiliated with, sponsored, reviewed or endorsed by IBM, any IBM competitor, or GoRules, and does not represent the views of any employer. It uses no internal or confidential company information. See the full [Disclaimer](../../DISCLAIMER.md).
+
 **[Play in English](https://xudaniel.github.io/zen-Gorules/) · [中文版](https://xudaniel.github.io/zen-Gorules/?lang=zh)**
 
 <a href="https://xudaniel.github.io/zen-Gorules/"><img src="docs/preview.png" width="760" alt="Earth Entry: the alien immigration desk, with the arrivals queue"></a>
@@ -38,6 +40,8 @@ GitHub Actions builds and deploys only `dist/` to GitHub Pages. The workflow is 
 ZEN's threaded WASM requires SharedArrayBuffer and cross-origin isolation. Vite supplies COOP/COEP headers locally. On GitHub Pages, `public/isolation-worker.js` adds these headers to same-origin responses, makes no cache, and reloads the page once on first use. It controls this site's scope only. Use a current browser over HTTPS or localhost; browsers that block service workers or cross-origin isolation display an engine error instead of a fabricated verdict. The engine download is approximately 14 MB uncompressed; a first visit may take a few seconds.
 
 ## 中文
+
+> **个人项目，与 IBM 及其竞争对手无关。** 本演示是 Daniel Xu 以个人身份进行的研究，与 IBM、IBM 的任何竞争对手以及 GoRules 均无隶属关系，未经其赞助、审阅或认可，也不代表任何雇主的观点；未使用任何公司的内部或保密资料。完整声明见[免责声明](../../DISCLAIMER.md#中文)。
 
 **新星球，老规矩。** 在地球第一个外星人入境窗口值班：检查四位虚构旅客，修改申报资料，观察入境决定如何变化。诗人的口袋黑洞、大使的读心能力，以及植物学家的未密封孢子，都由同一份真实规则模型处理。
 

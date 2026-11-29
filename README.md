@@ -1,5 +1,9 @@
 # ZEN Engine
 
+> **Personal project — not affiliated with IBM or any IBM competitor.** This repository is Daniel Xu's personal research, created in his individual capacity. It is not affiliated with, sponsored, reviewed or endorsed by IBM, any IBM competitor, or GoRules, and does not represent the views of any employer. It uses no internal or confidential company information. See the full [Disclaimer](DISCLAIMER.md).
+>
+> **个人项目，与 IBM 及其竞争对手无关。** 本仓库是 Daniel Xu 以个人身份进行的研究，与 IBM、IBM 的任何竞争对手以及 GoRules 均无隶属关系，未经其赞助、审阅或认可，也不代表任何雇主的观点；未使用任何公司的内部或保密资料。完整声明见[免责声明](DISCLAIMER.md#中文)。
+
 > **Play this fork’s demo: [Earth Entry — Alien Immigration Desk](https://xudaniel.github.io/zen-Gorules/)** · [中文](https://xudaniel.github.io/zen-Gorules/?lang=zh)
 > Inspect alien passports, explain each verdict, and try to get a poet’s pocket black hole through customs. Demo by Daniel Xu, powered by the upstream GoRules ZEN engine. [Source and details](examples/alien-immigration/README.md).
 >
